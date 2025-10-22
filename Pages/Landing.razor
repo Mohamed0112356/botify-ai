@@ -1,0 +1,83 @@
+@page "/"
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+<div class="minimal-landing">
+    <!-- البوت المتحرك -->
+    <div class="animated-bot">
+        <div class="bot-body">
+            <div class="bot-face">
+                <div class="bot-eyes">
+                    <div class="eye left-eye"></div>
+                    <div class="eye right-eye"></div>
+                </div>
+                <div class="bot-mouth"></div>
+            </div>
+            <div class="bot-antenna"></div>
+        </div>
+        <div class="bot-shadow"></div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="landing-content">
+        <div class="logo">
+            <i class="fas fa-robot"></i>
+            <span>BotifyHub</span>
+        </div>
+
+        <h1 class="main-title">
+            Welcome to the Future of
+            <span class="gradient-text">AI Automation</span>
+        </h1>
+
+        <p class="subtitle">
+            Meet our AI assistant to explore BotifyHub's revolutionary 
+            bot marketplace and investment opportunity
+        </p>
+
+        <!-- الإحصائيات -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value">$150K-$250K</div>
+                <div class="stat-label">Pre-Seed Round</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">$500B+</div>
+                <div class="stat-label">Market Size</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">85%</div>
+                <div class="stat-label">Revenue Share</div>
+            </div>
+        </div>
+
+        <!-- زر الدخول -->
+        <button class="start-chat-btn" @onclick="NavigateToChat">
+            <span class="btn-text">Start AI Conversation</span>
+            <div class="btn-arrow">→</div>
+        </button>
+
+        <!-- تلميح -->
+        <div class="hint">
+            <i class="fas fa-comment-alt"></i>
+            Ask about our business model, technology, and growth strategy
+        </div>
+    </div>
+
+    <!-- الجزيئات المتحركة في الخلفية -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+</div>
+
+@code {
+    private void NavigateToChat()
+    {
+        Navigation.NavigateTo("/home");
+    }
+}

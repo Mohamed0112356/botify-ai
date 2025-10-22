@@ -1,0 +1,17 @@
+@* D:\botifyhub-qa\Components\Chat\MessageBubble.razor *@
+@using BotifyHub.Models
+
+<div class="message @(Message.IsUser ? "user-message" : "bot-message")">
+    <div class="message-avatar">
+        <i class="@(Message.IsUser ? "fas fa-user" : "fas fa-robot")"></i>
+    </div>
+    <div class="message-content">
+        <div class="message-text">@Message.Text</div>
+        <div class="message-time">@Message.Timestamp.ToString("HH:mm")</div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public ChatMessage Message { get; set; } = default!;
+}

@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "D:\\botifyhub-qa\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "D:\\botifyhub-qa\\wwwroot\\js\\app.js",
+      "PackagePath": "staticwebassets\\js\\app.js"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.BotifyHub.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.BotifyHub.props",
+      "PackagePath": "build\\BotifyHub.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.BotifyHub.props",
+      "PackagePath": "buildMultiTargeting\\BotifyHub.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.BotifyHub.props",
+      "PackagePath": "buildTransitive\\BotifyHub.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

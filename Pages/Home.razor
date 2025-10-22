@@ -1,0 +1,168 @@
+﻿@page "/home"
+@inject IJSRuntime JSRuntime
+@inject IChatService ChatService
+
+<div class="chat-container">
+    <!-- الهيدر -->
+    <div class="chat-header">
+        <div class="header-content">
+            <div class="ai-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="header-info">
+                <h1>BotifyHub AI</h1>
+                <p>Official Investment & Strategy Assistant</p>
+            </div>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>Ready to Discuss BotifyHub</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- منطقة المحادثة -->
+    <div class="chat-messages" id="chatMessages">
+        <!-- الرسالة الترحيبية -->
+        <div class="message bot-message">
+            <div class="message-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="message-content">
+                <div class="message-text">
+                     <strong>Hello! I'm BotifyHub's AI Assistant</strong>
+                    <br><br>
+                    I'm here to represent Mohammed Elhusseiny, Founder & CEO of BotifyHub. I can provide detailed answers about:
+                    <br><br>
+                     <strong>Investment Opportunities</strong> - Our vision, business model, and growth strategy
+                    <br> <strong>Market Position</strong> - How we're revolutionizing AI automation
+                    <br> <strong>Technical Architecture</strong> - Our platform capabilities and security
+                    <br> <strong>Financial Projections</strong> - Revenue models and scalability
+                    <br> <strong>Competitive Advantages</strong> - What makes BotifyHub unique
+                    <br><br>
+                    Feel free to ask me anything about BotifyHub's journey, technology, or investment potential! 
+                </div>
+                <div class="message-time">Just now</div>
+            </div>
+        </div>
+
+        <!-- الرسائل -->
+        @foreach (var message in messages)
+        {
+            <div class="message @(message.IsUser ? "user-message" : "bot-message")">
+                <div class="message-avatar">
+                    <i class="@(message.IsUser ? "fas fa-user" : "fas fa-robot")"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-text">@message.Text</div>
+                    <div class="message-time">@message.Timestamp.ToString("HH:mm")</div>
+                </div>
+            </div>
+        }
+
+        <!-- مؤشر التفكير -->
+        @if (isThinking)
+        {
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="thinking-indicator">
+                        <div class="thinking-dot"></div>
+                        <div class="thinking-dot"></div>
+                        <div class="thinking-dot"></div>
+                        <span>Analyzing BotifyHub strategy...</span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- منطقة الإدخال -->
+    <div class="chat-input-container">
+        <div class="input-wrapper">
+            <input type="text" 
+                   class="message-input" 
+                   placeholder="Ask about BotifyHub's business model, technology, or investment details..."
+                   @bind="currentMessage"
+                   @onkeypress="HandleKeyPress"
+                   disabled="@isThinking" />
+            <button class="send-button" @onclick="SendMessage" disabled="@isThinking">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+        <div class="input-hint">
+            <i class="fas fa-lightbulb"></i> Try: "What's BotifyHub's revenue model?" or "How do you handle security?"
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<ChatMessage> messages = new();
+    private string currentMessage = "";
+    private bool isThinking = false;
+
+    private async Task SendMessage()
+    {
+        if (string.IsNullOrWhiteSpace(currentMessage) || isThinking)
+            return;
+
+        // إضافة رسالة المستخدم
+        var userMessage = new ChatMessage { Text = currentMessage.Trim(), IsUser = true };
+        messages.Add(userMessage);
+        currentMessage = "";
+        StateHasChanged();
+
+        // مؤشر التفكير
+        isThinking = true;
+        StateHasChanged();
+        await ScrollToBottom();
+
+        try
+        {
+            // استخدام خدمة المحادثة
+            var response = await ChatService.ProcessMessageAsync(userMessage.Text);
+            
+            var botMessage = new ChatMessage { 
+                Text = response.ResponseText, 
+                IsUser = false 
+            };
+            messages.Add(botMessage);
+        }
+        catch
+        {
+            var errorMessage = new ChatMessage { 
+                Text = " I'm currently optimizing my knowledge base. Please try asking about BotifyHub's business model, technology, or investment strategy.", 
+                IsUser = false 
+            };
+            messages.Add(errorMessage);
+        }
+        
+        isThinking = false;
+        StateHasChanged();
+        await ScrollToBottom();
+    }
+
+    private async void HandleKeyPress(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" && !isThinking)
+        {
+            await SendMessage();  // ✅ أضف await
+        }
+    }
+
+    private async Task ScrollToBottom()
+    {
+        await Task.Delay(100);
+        await JSRuntime.InvokeVoidAsync("scrollToBottom", "chatMessages");
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await ScrollToBottom();
+        }
+    }
+}
+
