@@ -1,11 +1,11 @@
 {
   "Files": [
     {
-      "Id": "D:\\botifyhub-qa\\wwwroot\\css\\site.css",
+      "Id": "D:\\Bot\\botifyhub-qa\\wwwroot\\css\\site.css",
       "PackagePath": "staticwebassets\\css\\site.css"
     },
     {
-      "Id": "D:\\botifyhub-qa\\wwwroot\\js\\app.js",
+      "Id": "D:\\Bot\\botifyhub-qa\\wwwroot\\js\\app.js",
       "PackagePath": "staticwebassets\\js\\app.js"
     },
     {

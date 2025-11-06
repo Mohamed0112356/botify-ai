@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BotifyHub")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+72e21c6eca165314d243f49ac5eeeae1e6ed36a9")]
 [assembly: System.Reflection.AssemblyProductAttribute("BotifyHub")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BotifyHub")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

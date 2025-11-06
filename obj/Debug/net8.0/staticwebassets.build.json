@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "N670R9HSmwbJlpPQTx23jihcVubV+NAeEgnkcs5DtwE=",
+  "Hash": "JDS8qYZi0LZ4vT+tYYALtD/nCl3ymsDiO6C033n0I4A=",
   "Source": "BotifyHub",
   "BasePath": "_content/BotifyHub",
   "Mode": "Default",
@@ -10,17 +10,17 @@
     {
       "Name": "BotifyHub\\wwwroot",
       "Source": "BotifyHub",
-      "ContentRoot": "D:\\botifyhub-qa\\wwwroot\\",
+      "ContentRoot": "D:\\Bot\\botifyhub-qa\\wwwroot\\",
       "BasePath": "_content/BotifyHub",
       "Pattern": "**"
     }
   ],
   "Assets": [
     {
-      "Identity": "D:\\botifyhub-qa\\wwwroot\\css\\site.css",
+      "Identity": "D:\\Bot\\botifyhub-qa\\wwwroot\\css\\site.css",
       "SourceId": "BotifyHub",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\botifyhub-qa\\wwwroot\\",
+      "ContentRoot": "D:\\Bot\\botifyhub-qa\\wwwroot\\",
       "BasePath": "_content/BotifyHub",
       "RelativePath": "css/site.css",
       "AssetKind": "All",
@@ -36,10 +36,10 @@
       "OriginalItemSpec": "wwwroot\\css\\site.css"
     },
     {
-      "Identity": "D:\\botifyhub-qa\\wwwroot\\js\\app.js",
+      "Identity": "D:\\Bot\\botifyhub-qa\\wwwroot\\js\\app.js",
       "SourceId": "BotifyHub",
       "SourceType": "Discovered",
-      "ContentRoot": "D:\\botifyhub-qa\\wwwroot\\",
+      "ContentRoot": "D:\\Bot\\botifyhub-qa\\wwwroot\\",
       "BasePath": "_content/BotifyHub",
       "RelativePath": "js/app.js",
       "AssetKind": "All",

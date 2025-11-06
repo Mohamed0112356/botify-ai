@@ -2,11 +2,11 @@
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// ✅ 1. إعداد الخدمات الأساسية
 builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
 
-// Configure Google Cloud Services
+// ✅ 2. تهيئة إعدادات Google Cloud
 builder.Services.AddSingleton(provider =>
 {
     var config = provider.GetRequiredService<IConfiguration>();
@@ -18,30 +18,27 @@ builder.Services.AddSingleton(provider =>
     };
 });
 
-// ✅ التسجيل بالترتيب الصحيح مع جميع الخدمات
-builder.Services.AddSingleton<KnowledgeService>(); // أضف هذا السطر
+// ✅ 3. تسجيل الخدمات المطلوبة بالتسلسل الصحيح
+builder.Services.AddSingleton<KnowledgeService>();
 builder.Services.AddScoped<CloudStorageService>();
 builder.Services.AddScoped<VertexAISearchService>();
+
 builder.Services.AddScoped<IChatService>(provider =>
 {
     var config = provider.GetRequiredService<IConfiguration>();
     var searchService = provider.GetRequiredService<VertexAISearchService>();
-    var knowledgeService = provider.GetRequiredService<KnowledgeService>(); // أضف هذا
+    var knowledgeService = provider.GetRequiredService<KnowledgeService>();
     var geminiApiKey = config["GoogleCloud:GeminiApiKey"];
 
-    // استخدام SmartAIService الجديد مع Gemini AI + Knowledge Base
     return new SmartAIService(searchService, knowledgeService, geminiApiKey);
 });
 
-// الاحتفاظ بالخدمة الأساسية للاستخدام الداخلي
-builder.Services.AddScoped<ChatService>();
-
-// ✅ تسجيل DataSyncService كخدمة مستضافة
-builder.Services.AddHostedService<DataSyncService>();
+builder.Services.AddScoped<ChatService>(); // خدمة داخلية
+builder.Services.AddHostedService<DataSyncService>(); // مزامنة البيانات
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// ✅ 4. إعداد الـ Middleware
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
@@ -55,33 +52,36 @@ app.UseRouting();
 app.MapBlazorHub();
 app.MapFallbackToPage("/_Host");
 
-// ✅ إضافة endpoint لاختبار Cloud Storage
+// ✅ 5. Endpoint لاختبار Google Cloud Storage
 app.MapGet("/test-storage", async (CloudStorageService storageService) =>
 {
     try
     {
-        await storageService.ListBucketFilesAsync();
         var dataPath = "Data/";
         await storageService.SyncDataFolderAsync(dataPath);
-        
-        return Results.Json(new { 
-            success = true, 
-            message = "Cloud Storage test completed successfully",
+
+        return Results.Json(new
+        {
+            success = true,
+            message = "✅ Cloud Storage test completed successfully",
             action = "Files synchronized with Google Cloud Storage"
         });
     }
-    catch (Exception ex)
+catch (Exception ex)
+{
+    string credsPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Keys", "google-credentials.json");
+
+    return Results.Json(new
     {
-        return Results.Json(new { 
-            success = false, 
-            error = ex.Message,
-            details = "Make sure GOOGLE_APPLICATION_CREDENTIALS is set correctly and the bucket exists",
-            help = "Set environment variable: $env:GOOGLE_APPLICATION_CREDENTIALS='D:\\botifyhub-qa\\Keys\\google-credentials.json'"
-        });
-    }
+        success = false,
+        error = ex.Message,
+        details = "Make sure the Google credentials file exists and is accessible.",
+        help = $"Set environment variable manually if needed:\n$env:GOOGLE_APPLICATION_CREDENTIALS='{credsPath}'"
+    });
+}
 });
 
-// ✅ إضافة endpoint لتحميل ملف محدد
+// ✅ 6. Endpoint لتحميل ملفات محددة
 app.MapGet("/upload-file", async (CloudStorageService storageService) =>
 {
     try
@@ -89,12 +89,12 @@ app.MapGet("/upload-file", async (CloudStorageService storageService) =>
         var filesToUpload = new[]
         {
             "Data/BotifyHub_Platform_Info.txt",
-            "Data/FAQ_BotifyHub.txt", 
+            "Data/FAQ_BotifyHub.txt",
             "Data/Investment_Features.txt"
         };
 
         var results = new List<object>();
-        
+
         foreach (var filePath in filesToUpload)
         {
             if (File.Exists(filePath))
@@ -108,6 +108,7 @@ app.MapGet("/upload-file", async (CloudStorageService storageService) =>
                 results.Add(new { file = filePath, status = "not_found" });
             }
         }
+
         return Results.Json(new { success = true, uploads = results });
     }
     catch (Exception ex)
@@ -116,7 +117,7 @@ app.MapGet("/upload-file", async (CloudStorageService storageService) =>
     }
 });
 
-// إضافة endpoint لاختبار الذكاء الاصطناعي
+// ✅ 7. اختبار الذكاء الاصطناعي (Gemini + Vertex)
 app.MapGet("/test-ai", async (IChatService chatService) =>
 {
     try
@@ -134,7 +135,7 @@ app.MapGet("/test-ai", async (IChatService chatService) =>
         };
 
         var results = new List<object>();
-        
+
         foreach (var question in testQuestions)
         {
             var response = await chatService.ProcessMessageAsync(question);
@@ -158,37 +159,40 @@ app.MapGet("/test-ai", async (IChatService chatService) =>
     }
 });
 
-// إضافة endpoint لاختبار Vertex AI مباشرة
+// ✅ 8. اختبار Vertex AI فقط
 app.MapGet("/test-vertex", async (VertexAISearchService vertexService) =>
 {
     try
     {
         var result = await vertexService.SearchAndGenerateAnswerAsync("What is BotifyHub's vision?");
-        return Results.Json(new { 
-            success = true, 
-            result = result,
+        return Results.Json(new
+        {
+            success = true,
+            result,
             usesVertexAI = result?.Contains("Based on BotifyHub Knowledge Base") ?? false,
             length = result?.Length ?? 0
         });
     }
     catch (Exception ex)
     {
-        return Results.Json(new { 
-            success = false, 
+        return Results.Json(new
+        {
+            success = false,
             error = ex.Message,
             stackTrace = ex.StackTrace
         });
     }
 });
 
-// إضافة endpoint لاختبار Gemini AI مباشرة
+// ✅ 9. اختبار Gemini AI فقط
 app.MapGet("/test-gemini", async (IChatService chatService) =>
 {
     try
     {
         var response = await chatService.ProcessMessageAsync("Hello! Tell me about BotifyHub's investment potential.");
-        return Results.Json(new { 
-            success = true, 
+        return Results.Json(new
+        {
+            success = true,
             result = response.ResponseText,
             usesGeminiAI = response.Sources?.Contains("Gemini AI") ?? false,
             confidence = response.Confidence,
@@ -197,14 +201,11 @@ app.MapGet("/test-gemini", async (IChatService chatService) =>
     }
     catch (Exception ex)
     {
-        return Results.Json(new { 
-            success = false, 
-            error = ex.Message
-        });
+        return Results.Json(new { success = false, error = ex.Message });
     }
 });
 
-// ✅ إضافة endpoint جديد لاختبار Knowledge Base
+// ✅ 10. اختبار قاعدة المعرفة (Knowledge Base)
 app.MapGet("/test-knowledge", async (KnowledgeService knowledgeService) =>
 {
     try
@@ -215,21 +216,18 @@ app.MapGet("/test-knowledge", async (KnowledgeService knowledgeService) =>
             success = true,
             knowledgeLength = knowledge.Length,
             knowledgePreview = knowledge.Substring(0, Math.Min(500, knowledge.Length)) + "...",
-            filesLoaded = knowledge.Contains("BotifyHub_Platform_Info.txt") && 
-                         knowledge.Contains("FAQ_BotifyHub.txt") && 
-                         knowledge.Contains("Investment_Features.txt")
+            filesLoaded = knowledge.Contains("BotifyHub_Platform_Info.txt") &&
+                          knowledge.Contains("FAQ_BotifyHub.txt") &&
+                          knowledge.Contains("Investment_Features.txt")
         });
     }
     catch (Exception ex)
     {
-        return Results.Json(new { 
-            success = false, 
-            error = ex.Message
-        });
+        return Results.Json(new { success = false, error = ex.Message });
     }
 });
 
-// ✅ إضافة endpoint للصحة العامة للنظام
+// ✅ 11. Endpoint لفحص حالة النظام العامة
 app.MapGet("/health", () =>
 {
     return Results.Json(new
@@ -240,7 +238,7 @@ app.MapGet("/health", () =>
         features = new[]
         {
             "Gemini AI Integration",
-            "Vertex AI Search", 
+            "Vertex AI Search",
             "Google Cloud Storage",
             "Real-time Data Sync",
             "BotifyHub Knowledge Base",
@@ -251,6 +249,7 @@ app.MapGet("/health", () =>
 
 app.Run();
 
+// ✅ 12. كلاس الإعدادات
 public class GoogleCloudConfig
 {
     public string ProjectId { get; set; } = string.Empty;

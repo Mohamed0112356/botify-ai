@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\botifyhub-qa\\BotifyHub.csproj": {}
+    "D:\\Bot\\botifyhub-qa\\BotifyHub.csproj": {}
   },
   "projects": {
-    "D:\\botifyhub-qa\\BotifyHub.csproj": {
+    "D:\\Bot\\botifyhub-qa\\BotifyHub.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\botifyhub-qa\\BotifyHub.csproj",
+        "projectUniqueName": "D:\\Bot\\botifyhub-qa\\BotifyHub.csproj",
         "projectName": "BotifyHub",
-        "projectPath": "D:\\botifyhub-qa\\BotifyHub.csproj",
+        "projectPath": "D:\\Bot\\botifyhub-qa\\BotifyHub.csproj",
         "packagesPath": "C:\\Users\\moham\\.nuget\\packages\\",
-        "outputPath": "D:\\botifyhub-qa\\obj\\",
+        "outputPath": "D:\\Bot\\botifyhub-qa\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\moham\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -40,7 +40,7 @@
           "dependencies": {
             "Google.Cloud.AIPlatform.V1": {
               "target": "Package",
-              "version": "[2.0.0, )"
+              "version": "[3.52.0, )"
             },
             "Google.Cloud.DiscoveryEngine.V1": {
               "target": "Package",
